@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "license": "Apache-2.0",
+  "overrides": [],
+  "confirmations": [],
+  "images": [
+    {
+      "scope": "skills",
+      "sha256": "2340013b766148b6875c378fed7409bb8f478f1a959244cbc47522dc3ecd1025",
+      "stateRoot": "sha256-ef8e9f51a640210853a7fe3023e9a5903f3a8e8a5159abf6f99e783c5ca161f8",
+      "bytes": 20132,
+      "chunks": 12,
+      "path": "/home/runner/work/visionguard/visionguard/knowledge-packs/knolo-c2pa-provenance/evidence/export/skills.v5"
+    }
+  ],
+  "findings": []
+}
