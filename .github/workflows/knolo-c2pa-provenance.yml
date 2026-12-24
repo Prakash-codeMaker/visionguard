@@ -4,7 +4,16 @@ on:
   push:
     branches:
       - knolo/c2pa-provenance-pack
+    paths:
+      - 'knowledge-packs/knolo-c2pa-provenance/SKILL.md'
+      - 'knowledge-packs/knolo-c2pa-provenance/scripts/**'
+      - 'knowledge-packs/knolo-c2pa-provenance/fixtures/**'
+      - '.github/workflows/knolo-c2pa-provenance.yml'
   workflow_dispatch:
+
+concurrency:
+  group: knolo-c2pa-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
