@@ -11,15 +11,16 @@ This directory contains build outputs from the branch-scoped GitHub Actions work
 
 ## Actual receipt outputs
 
-- `c2pa-search.receipt.json` — portable receipt bundle exported from an MCP search.
-- `verify.json` — actual `knolo receipt verify` output. Expected successful result is `ok: true`, `decision: allow`, and matching byte SHA-256/stateRoot.
+Each workflow run writes a unique `c2pa-search-<receiptId>.receipt.json` bundle so previous receipts are not overwritten. The current file name is recorded in `verification.json` under `receiptBundle`.
+
+- `verify.json` — actual `knolo receipt verify` output. Successful result is `ok: true`, `decision: allow`, and matching byte SHA-256/stateRoot.
 - `cite.json` — actual `knolo receipt cite` output. It contains a `knolo-verified-answer-v1` result tied to the same image pin.
 - `verification.json` — combined machine-readable run record, including the receipt id and MCP checks.
 
-The MCP smoke called `knolo_search`, `knolo_get`, `knolo_verify`, and `knolo_status`. The export is checked byte-for-byte against the built image, and memory/transcript scopes are excluded.
+The MCP smoke calls `knolo_search`, `knolo_get`, `knolo_verify`, and `knolo_status`. The export is checked byte-for-byte against the built image, and memory/transcript scopes are excluded.
 
 ## Interpretation boundary
 
 The Knolo receipt establishes integrity/replay of the retrieval record and its binding to the Knowledge Image. It does not prove that C2PA assertions are semantically true or that a depicted real-world event happened. The pack's own content explicitly preserves that distinction.
 
-The workflow's source is `.github/workflows/knolo-c2pa-provenance.yml` at the repository root. Re-running it refreshes `verification.json` and may change the time-based receipt identifier while preserving the reproducible image pin.
+The workflow source is `.github/workflows/knolo-c2pa-provenance.yml` at the repository root. Re-running it refreshes `verification.json` and may change the time-based receipt identifier while preserving the reproducible image pin.
