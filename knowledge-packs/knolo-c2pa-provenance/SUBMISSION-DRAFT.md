@@ -13,13 +13,13 @@
 
 ## Receipt verification evidence
 
-The workflow built the image with `@knolo/box@0.1.4`, exposed it using `@knolo/mcp@0.2.6`, and used `@knolo/cli@6.2.13` to export, verify, and cite a real query receipt.
+The workflow builds the image with `@knolo/box@0.1.4`, exposes it using `@knolo/mcp@0.2.6`, and uses `@knolo/cli@6.2.13` to export, verify, and cite a real query receipt.
 
-- Portable bundle: `evidence/c2pa-search.receipt.json`
+- Portable receipt bundle: the `c2pa-search-<receiptId>.receipt.json` file named in `evidence/verification.json`.
 - `knolo receipt verify`: `ok: true`, decision `allow`, integrity `record-and-replay`; the verified image SHA-256 and stateRoot match the published pin.
 - `knolo receipt cite`: produced `knolo-verified-answer-v1` bound to the same image SHA-256 and stateRoot.
-- MCP smoke: `knolo_search`, `knolo_get`, `knolo_verify`, and `knolo_status` all passed; five search hits were returned.
-- Export was byte-for-byte checked against the built image. Memory and transcript scopes were excluded.
+- MCP smoke: `knolo_search`, `knolo_get`, `knolo_verify`, and `knolo_status` all pass; five search hits are returned.
+- Export is byte-for-byte checked against the built image. Memory and transcript scopes are excluded.
 
 Machine-readable outputs are committed in `evidence/verification.json`, `evidence/verify.json`, and `evidence/cite.json`.
 
