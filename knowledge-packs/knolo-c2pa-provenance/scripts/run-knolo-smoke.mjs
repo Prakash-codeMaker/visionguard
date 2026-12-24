@@ -118,7 +118,8 @@ try {
   assert.notEqual(status.result.isError, true, JSON.stringify(status.result));
   assert.equal(status.result.structuredContent?.mounts?.[0]?.stateRoot, hit.stateRoot);
 
-  const receiptPath = path.join(evidenceDir, 'c2pa-search.receipt.json');
+  // A unique output path makes this workflow re-runnable without overwriting a prior receipt.
+  const receiptPath = path.join(evidenceDir, `c2pa-search-${receiptId}.receipt.json`);
   const exportStdout = runCli(['receipt', 'export', receiptId, '--config', configPath, '--out', receiptPath]);
   const verifyStdout = runCli(['receipt', 'verify', receiptPath, '--pack', exportedImage]);
   const citeStdout = runCli(['receipt', 'cite', receiptPath, '--pack', exportedImage]);
@@ -143,6 +144,7 @@ try {
     packages: { box: '0.1.4', mcp: '0.2.6', cli: '6.2.13' },
     pin: { sha256: skillPin.sha256, stateRoot: skillPin.stateRoot },
     receiptId,
+    receiptBundle: path.basename(receiptPath),
     verify,
     cite,
     mcpChecks: { tools: toolNames, searchHitCount: payload.hits.length, get: true, verify: true, status: true },
