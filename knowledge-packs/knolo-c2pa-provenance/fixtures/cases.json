@@ -1,0 +1,50 @@
+[
+  {
+    "id": "valid-manifest-scene-unverified",
+    "description": "A valid, trusted provenance record exists, but no independent evidence corroborates the caption.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": true, "signatureValid": true, "credentialTrust": "trusted", "declaredHistory": ["camera-capture"], "sceneEvidence": "none"},
+    "expected": {"manifestStatus": "valid", "bindingStatus": "match", "signatureStatus": "valid", "signerTrust": "trusted", "history": "declared-camera-capture", "sceneTruth": "unverified", "decision": "provenance-valid-scene-unverified"}
+  },
+  {
+    "id": "missing-manifest-not-fake",
+    "description": "No Content Credentials are present; the asset's scene truth is unknown.",
+    "input": {"manifestPresent": false, "manifestWellFormed": false, "bindingMatches": false, "signatureValid": false, "credentialTrust": "not-applicable", "declaredHistory": [], "sceneEvidence": "none"},
+    "expected": {"manifestStatus": "absent", "bindingStatus": "not-present", "signatureStatus": "not-present", "signerTrust": "not-applicable", "history": "not-declared", "sceneTruth": "unverified", "decision": "provenance-unavailable"}
+  },
+  {
+    "id": "binding-mismatch-not-automatic-deepfake",
+    "description": "A manifest is present but its binding does not match the current file.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": false, "signatureValid": true, "credentialTrust": "trusted", "declaredHistory": ["camera-capture"], "sceneEvidence": "none"},
+    "expected": {"manifestStatus": "invalid", "bindingStatus": "mismatch", "signatureStatus": "valid", "signerTrust": "trusted", "history": "declared-camera-capture", "sceneTruth": "unverified", "decision": "integrity-problem"}
+  },
+  {
+    "id": "valid-signature-unknown-credential",
+    "description": "Signature verification succeeds, but the configured trust store does not establish signer trust.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": true, "signatureValid": true, "credentialTrust": "unknown", "declaredHistory": ["crop"], "sceneEvidence": "none"},
+    "expected": {"manifestStatus": "valid", "bindingStatus": "match", "signatureStatus": "valid", "signerTrust": "unknown", "history": "declared-edits", "sceneTruth": "unverified", "decision": "provenance-valid-scene-unverified"}
+  },
+  {
+    "id": "declared-crop-not-deception",
+    "description": "A trusted, valid manifest records a crop; there is no basis to infer deceptive intent.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": true, "signatureValid": true, "credentialTrust": "trusted", "declaredHistory": ["crop", "resize"], "sceneEvidence": "independent-support"},
+    "expected": {"manifestStatus": "valid", "bindingStatus": "match", "signatureStatus": "valid", "signerTrust": "trusted", "history": "declared-edits", "sceneTruth": "corroborated", "decision": "provenance-valid-scene-corroborated"}
+  },
+  {
+    "id": "declared-ai-generation-not-camera-authentic",
+    "description": "The verified manifest declares AI generation; no claim is made that this is a camera capture.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": true, "signatureValid": true, "credentialTrust": "trusted", "declaredHistory": ["ai-generated"], "sceneEvidence": "none"},
+    "expected": {"manifestStatus": "valid", "bindingStatus": "match", "signatureStatus": "valid", "signerTrust": "trusted", "history": "declared-ai-generated", "sceneTruth": "unverified", "decision": "provenance-valid-scene-unverified"}
+  },
+  {
+    "id": "invalid-signature-scene-not-assessed",
+    "description": "The manifest binding matches but the signature fails; scene truth is still a separate question.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": true, "signatureValid": false, "credentialTrust": "trusted", "declaredHistory": ["camera-capture"], "sceneEvidence": "none"},
+    "expected": {"manifestStatus": "invalid", "bindingStatus": "match", "signatureStatus": "invalid", "signerTrust": "trusted", "history": "declared-camera-capture", "sceneTruth": "unverified", "decision": "integrity-problem"}
+  },
+  {
+    "id": "independent-contradiction-does-not-rewrite-provenance",
+    "description": "The manifest is valid, but independent primary evidence contradicts the caption.",
+    "input": {"manifestPresent": true, "manifestWellFormed": true, "bindingMatches": true, "signatureValid": true, "credentialTrust": "trusted", "declaredHistory": ["camera-capture"], "sceneEvidence": "independent-contradiction"},
+    "expected": {"manifestStatus": "valid", "bindingStatus": "match", "signatureStatus": "valid", "signerTrust": "trusted", "history": "declared-camera-capture", "sceneTruth": "contradicted", "decision": "provenance-valid-scene-contradicted"}
+  }
+]
