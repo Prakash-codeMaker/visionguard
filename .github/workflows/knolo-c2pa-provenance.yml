@@ -1,0 +1,47 @@
+name: Build and verify Knolo C2PA provenance pack
+
+on:
+  push:
+    branches:
+      - knolo/c2pa-provenance-pack
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out contribution branch
+        uses: actions/checkout@v4
+        with:
+          ref: knolo/c2pa-provenance-pack
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the image and run MCP receipt smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd knowledge-packs/knolo-c2pa-provenance
+          bash scripts/build-pack.sh
+
+      - name: Commit generated Knolo evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge-packs/knolo-c2pa-provenance/evidence
+          if git diff --cached --quiet; then
+            echo "No generated evidence changes to commit."
+            exit 0
+          fi
+          git commit -m "build: add reproducible C2PA Knolo image and receipt evidence"
+          git push origin HEAD:knolo/c2pa-provenance-pack
